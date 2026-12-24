@@ -71,6 +71,8 @@ $('#feed').innerHTML=S.slice(0,3).map((s,i)=>`<div class="msg">${by(s)}<button d
 /* ?p=Name shows the partner's name, ?post=CODE opens that public Instagram post with the official embed */
 const Q=new URLSearchParams(location.search),P=(Q.get('p')||'').replace(/[^\p{L}\p{N} ._&-]/gu,'').slice(0,30),C=/^[A-Za-z0-9_-]{5,20}$/.test(Q.get('post')||'')?Q.get('post'):null;
 if(P){document.querySelectorAll('.pn').forEach(e=>e.textContent=P);document.querySelectorAll('.pl').forEach(e=>e.textContent=P.slice(0,2).toUpperCase())}
+/* with ?p=, Follow opens instagram.com/<name in lower case> in a new tab */
+const H=P.toLowerCase().replace(/[^a-z0-9._]/g,'');if(H)document.querySelectorAll('[data-f]').forEach(b=>{const a=document.createElement('a');a.className=b.className;a.href='https://www.instagram.com/'+H+'/';a.target='_blank';a.rel='noopener';a.innerHTML=b.innerHTML;b.replaceWith(a)});
 if(C)$('.off').textContent='This is the official Instagram embed of your post. Only this post is real, the headlines are samples.';
 const go=v=>{['news','home','com'].forEach(x=>$('#'+x).hidden=x!==v);document.querySelectorAll('[role=tab]').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));scrollTo(0,0)};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.v||t.dataset.go)go(t.dataset.v||t.dataset.go);else if(t.dataset.i){const s=S[t.dataset.i];if(C&&+t.dataset.i===0){$('#dc').innerHTML='<iframe class="ig" title="Instagram post" src="https://www.instagram.com/p/'+C+'/embed/"></iframe>'}else $('#dc').innerHTML=cov(s);$('#dt').textContent=s[1];$('#d').showModal()}else if('f' in t.dataset){t.textContent='Opens your Instagram profile'}else if(t.className==='x')$('#d').close()});
